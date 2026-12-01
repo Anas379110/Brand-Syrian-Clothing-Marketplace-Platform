@@ -9,6 +9,7 @@ import {RolesGuard} from './identity/roles.guard';
 import {PrismaModule} from './prisma/prisma.module';
 import {VendorsModule} from './vendors/vendors.module';
 import {CatalogModule} from './catalog/catalog.module';
+import {OrdersModule} from './orders/orders.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import {CatalogModule} from './catalog/catalog.module';
     IdentityModule,
     VendorsModule,
     CatalogModule,
+    OrdersModule,
   ],
   providers: [
     {provide: APP_GUARD, useClass: ThrottlerGuard},
