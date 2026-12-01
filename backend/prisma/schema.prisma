@@ -1,0 +1,211 @@
+// Brand marketplace — Syrian clothing multi-vendor platform.
+// Money is stored as integer minor units (cents) plus an ISO currency code.
+// All seeded records are fictional demo data (تجريبية).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  BUYER
+  VENDOR
+  ADMIN
+}
+
+enum VendorStatus {
+  PENDING
+  APPROVED
+  SUSPENDED
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  DISPUTED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  SHAM_CASH_SIM
+  COD_SIM
+}
+
+enum EscrowStatus {
+  HELD
+  RELEASED
+  REFUNDED
+}
+
+model User {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  passwordHash String
+  displayName  String
+  role         Role           @default(BUYER)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  vendor       VendorProfile?
+  orders       Order[]
+  reviews      Review[]
+  auditLogs    AuditLog[]
+
+  @@map("users")
+}
+
+model VendorProfile {
+  id        String         @id @default(uuid())
+  userId    String         @unique
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  storeName String
+  slug      String         @unique
+  bio       String?
+  status    VendorStatus   @default(PENDING)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  products  Product[]
+  items     OrderItem[]
+
+  @@map("vendor_profiles")
+}
+
+model Category {
+  id       String     @id @default(uuid())
+  slug     String     @unique
+  nameAr   String
+  nameEn   String
+  parentId String?
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String        @id @default(uuid())
+  vendorId    String
+  vendor      VendorProfile @relation(fields: [vendorId], references: [id], onDelete: Restrict)
+  categoryId  String
+  category    Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  slug        String        @unique
+  titleAr     String
+  titleEn     String
+  descAr      String
+  descEn      String
+  priceCents  Int
+  currency    String        @default("SYP")
+  stock       Int           @default(0)
+  status      ProductStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  images      ProductImage[]
+  orderItems  OrderItem[]
+  reviews     Review[]
+
+  @@index([vendorId, status])
+  @@index([categoryId, status])
+  @@map("products")
+}
+
+model ProductImage {
+  id        String  @id @default(uuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  position  Int     @default(0)
+
+  @@index([productId, position])
+  @@map("product_images")
+}
+
+model Order {
+  id          String          @id @default(uuid())
+  buyerId     String
+  buyer       User            @relation(fields: [buyerId], references: [id], onDelete: Restrict)
+  status      OrderStatus     @default(PENDING)
+  totalCents  Int
+  currency    String          @default("SYP")
+  addressJson Json
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  items       OrderItem[]
+  payment     EscrowPayment?
+
+  @@index([buyerId, createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String         @id @default(uuid())
+  orderId        String
+  order          Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+  vendorId       String
+  vendor         VendorProfile  @relation(fields: [vendorId], references: [id], onDelete: Restrict)
+  quantity       Int
+  unitPriceCents Int
+
+  @@index([orderId])
+  @@index([vendorId])
+  @@map("order_items")
+}
+
+model EscrowPayment {
+  id         String        @id @default(uuid())
+  orderId    String        @unique
+  order      Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  method     PaymentMethod
+  status     EscrowStatus  @default(HELD)
+  amountCents Int
+  currency   String        @default("SYP")
+  providerRef String       @unique // simulated reference, e.g. SIM-XXXXXX
+  heldAt     DateTime      @default(now())
+  resolvedAt DateTime?
+
+  @@map("escrow_payments")
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  rating    Int      // 1..5, validated at the service layer
+  body      String
+  moderated Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([productId, authorId])
+  @@map("reviews")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String
+  metaJson  Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId, createdAt])
+  @@map("audit_logs")
+}
