@@ -8,6 +8,7 @@ import {JwtAuthGuard} from './identity/jwt-auth.guard';
 import {RolesGuard} from './identity/roles.guard';
 import {PrismaModule} from './prisma/prisma.module';
 import {VendorsModule} from './vendors/vendors.module';
+import {CatalogModule} from './catalog/catalog.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import {VendorsModule} from './vendors/vendors.module';
     HealthModule,
     IdentityModule,
     VendorsModule,
+    CatalogModule,
   ],
   providers: [
     {provide: APP_GUARD, useClass: ThrottlerGuard},
