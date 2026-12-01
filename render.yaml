@@ -1,0 +1,30 @@
+# Render blueprint: free tier, two web services + external free Postgres (Supabase).
+# See docs/DEPLOY-FREE.md for the full walkthrough.
+services:
+  - type: web
+    name: brand-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && node dist/src/main.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false # Supabase Postgres connection string - set in the Render dashboard, never commit it
+      - key: JWT_SECRET
+        generateValue: true
+  - type: web
+    name: brand-web
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BRAND_API_URL
+        sync: false # https://brand-api.onrender.com/api/v1 - set after brand-api is live

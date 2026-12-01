@@ -103,10 +103,16 @@ seed is never touched.
 
 | | |
 | --- | --- |
-| ![Storefront home](docs/screenshots/brand-shot-home.png) | ![Product detail](docs/screenshots/brand-shot-detail.png) |
-| ![Checkout](docs/screenshots/brand-shot-checkout.png) | ![Buyer orders](docs/screenshots/brand-shot-orders.png) |
-| ![Vendor dashboard](docs/screenshots/brand-shot-dashboard.png) | ![Vendor orders](docs/screenshots/brand-shot-dash-orders.png) |
-| ![Admin disputes](docs/screenshots/brand-shot-admin-orders.png) | ![Product listing](docs/screenshots/brand-shot-products.png) |
+| ![Storefront home](docs/screenshots/storefront.png) | ![Sign in](docs/screenshots/login.png) |
+| ![Checkout](docs/screenshots/checkout.png) | ![Vendor dashboard](docs/screenshots/vendor-dashboard.png) |
+| ![Admin console](docs/screenshots/admin-console.png) | |
+
+## Free deployment
+
+The stack deploys on free resources only: two Render free web services plus a
+Supabase free Postgres. The repo root carries a [render.yaml](./render.yaml)
+blueprint and [docs/DEPLOY-FREE.md](./docs/DEPLOY-FREE.md) walks through the
+whole setup, seeding and verification.
 
 ## Original spec
 
