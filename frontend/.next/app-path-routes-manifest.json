@@ -3,11 +3,13 @@
   "/api/auth/login/route": "/api/auth/login",
   "/api/auth/logout/route": "/api/auth/logout",
   "/api/auth/register/route": "/api/auth/register",
+  "/api/orders/route": "/api/orders",
   "/manifest.webmanifest/route": "/manifest.webmanifest",
-  "/[locale]/login/page": "/[locale]/login",
-  "/[locale]/orders/page": "/[locale]/orders",
+  "/[locale]/checkout/page": "/[locale]/checkout",
   "/[locale]/products/[slug]/page": "/[locale]/products/[slug]",
-  "/[locale]/products/page": "/[locale]/products",
+  "/[locale]/login/page": "/[locale]/login",
   "/[locale]/register/page": "/[locale]/register",
-  "/[locale]/page": "/[locale]"
+  "/[locale]/orders/page": "/[locale]/orders",
+  "/[locale]/page": "/[locale]",
+  "/[locale]/products/page": "/[locale]/products"
 }

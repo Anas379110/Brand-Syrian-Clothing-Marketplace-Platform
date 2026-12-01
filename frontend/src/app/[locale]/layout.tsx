@@ -3,6 +3,7 @@ import {Cairo} from 'next/font/google';
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages, getTranslations} from 'next-intl/server';
 import {Link} from '../../i18n/navigation';
+import {currentUser} from '../../lib/session';
 import '../globals.css';
 
 const cairo = Cairo({subsets: ['arabic', 'latin'], variable: '--font-cairo'});
@@ -19,6 +20,7 @@ export default async function LocaleLayout({
   const {locale} = await params;
   const messages = await getMessages();
   const t = await getTranslations({locale});
+  const user = await currentUser();
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
   return (
     <html lang={locale} dir={dir}>
@@ -36,12 +38,21 @@ export default async function LocaleLayout({
               <nav className="flex items-center gap-6 text-sm font-bold">
                 <Link href="/" className="hover:text-souk-sand transition-colors">{t('nav.home')}</Link>
                 <Link href="/products" className="hover:text-souk-sand transition-colors">{t('nav.products')}</Link>
-                <Link
-                  href="/login"
-                  className="bg-souk-ivory text-souk-emerald-deep rounded-full px-5 py-2 hover:bg-souk-sand active:scale-95 transition-all"
-                >
-                  {t('nav.login')}
-                </Link>
+                {user ? (
+                  <Link
+                    href="/orders"
+                    className="bg-souk-ivory text-souk-emerald-deep rounded-full px-5 py-2 hover:bg-souk-sand active:scale-95 transition-all"
+                  >
+                    {t('nav.orders')}
+                  </Link>
+                ) : (
+                  <Link
+                    href="/login"
+                    className="bg-souk-ivory text-souk-emerald-deep rounded-full px-5 py-2 hover:bg-souk-sand active:scale-95 transition-all"
+                  >
+                    {t('nav.login')}
+                  </Link>
+                )}
               </nav>
             </div>
           </header>

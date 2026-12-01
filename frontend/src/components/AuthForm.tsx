@@ -124,6 +124,7 @@ export default function AuthForm({
         </p>
       </div>
 
+      {labels.demo.accounts.length > 0 && (
       <div className="bg-white rounded-3xl ring-1 ring-souk-sand/70 p-6 space-y-3">
         <p className="font-extrabold text-center">{labels.demo.title}</p>
         <p className="text-xs text-center text-souk-ink/50 font-semibold">{labels.demo.hint}</p>
@@ -145,6 +146,7 @@ export default function AuthForm({
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 }

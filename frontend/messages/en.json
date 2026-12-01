@@ -6,7 +6,8 @@
     "home": "Home",
     "products": "Products",
     "login": "Sign in",
-    "register": "Create account"
+    "register": "Create account",
+    "orders": "My orders"
   },
   "hero": {
     "title": "Syrian fashion from local stores",
@@ -134,5 +135,18 @@
       "RELEASED": "Released",
       "REFUNDED": "Refunded"
     }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "address": "Delivery address",
+    "fullName": "Full name",
+    "city": "City",
+    "street": "Street and details",
+    "phone": "Phone number",
+    "payment": "Payment method",
+    "shamCash": "Sham Cash",
+    "cod": "Cash on delivery",
+    "simulated": "Simulated demo payment involving no real money",
+    "placeOrder": "Place order"
   }
 }

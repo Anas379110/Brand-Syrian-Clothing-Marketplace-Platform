@@ -60,7 +60,7 @@ export default function BuyPanel({
       <button
         type="button"
         disabled={!available}
-        onClick={() => router.push(`/${locale}/login?next=/products/${slug}`)}
+        onClick={() => router.push(`/${locale}/checkout?product=${slug}&qty=${qty}`)}
         className="w-full bg-souk-emerald text-souk-ivory font-extrabold text-lg rounded-full py-4 hover:bg-souk-emerald-deep hover:shadow-[0_10px_25px_-8px_rgba(13,92,77,0.5)] active:scale-[0.98] transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
       >
         {labels.buyNow}
