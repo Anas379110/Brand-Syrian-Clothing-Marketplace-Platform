@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation';
 import {api} from '../../../../lib/api';
 import ProductArt, {artKind} from '../../../../components/ProductArt';
 import BuyPanel from '../../../../components/BuyPanel';
+import EmptyState from '../../../../components/EmptyState';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,9 +28,15 @@ export default async function ProductPage({
           <div className="space-y-4">
             <h1 className="text-3xl sm:text-4xl font-extrabold leading-snug">{title}</h1>
             {product.vendor && (
-              <p className="text-souk-ink/60 font-bold">
-                {t('products.soldBy')} <span className="text-souk-emerald">{product.vendor.storeName}</span>
-              </p>
+              <div className="inline-flex items-center gap-4 bg-white ring-1 ring-souk-sand/70 rounded-2xl px-5 py-3.5 shadow-[0_1px_3px_rgba(28,36,34,0.06)]">
+                <div className="w-11 h-11 rounded-xl bg-souk-emerald text-souk-ivory flex items-center justify-center font-extrabold">
+                  {product.vendor.storeName.slice(0, 1)}
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-souk-ink/50">{t('products.soldBy')}</p>
+                  <p className="font-extrabold text-souk-emerald">{product.vendor.storeName}</p>
+                </div>
+              </div>
             )}
             <p className="leading-loose text-souk-ink/80 text-lg">{desc}</p>
           </div>
@@ -77,7 +84,7 @@ export default async function ProductPage({
             ))}
           </ul>
         ) : (
-          <p className="text-souk-ink/60">{t('products.empty')}</p>
+          <EmptyState title={t('empty.reviews')} hint={t('empty.reviewsHint')} />
         )}
       </section>
     </div>

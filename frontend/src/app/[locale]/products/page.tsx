@@ -2,6 +2,7 @@ import {getTranslations} from 'next-intl/server';
 import {Link} from '../../../i18n/navigation';
 import {api} from '../../../lib/api';
 import ProductCard from '../../../components/ProductCard';
+import EmptyState from '../../../components/EmptyState';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,7 +70,7 @@ export default async function ProductsPage({
           ))}
         </div>
       ) : (
-        <p className="text-center text-souk-ink/60 py-20 text-lg">{t('products.empty')}</p>
+        <EmptyState title={t('empty.products')} hint={t('empty.productsHint')} />
       )}
 
       {totalPages > 1 && (

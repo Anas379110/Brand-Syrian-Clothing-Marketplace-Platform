@@ -1,57 +1,84 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '../../i18n/navigation';
-import {api} from '../../lib/api';
+import {api, type Category} from '../../lib/api';
 import ProductCard from '../../components/ProductCard';
+import ProductArt, {artKind} from '../../components/ProductArt';
+import VendorCard, {type StoreSummary} from '../../components/VendorCard';
 
 export const dynamic = 'force-dynamic';
 
-function HeroPattern() {
+function HeroCollage({slugs, categories}: {slugs: string[]; categories: Category[]}) {
+  const catOf = (i: number) => categories[i % Math.max(1, categories.length)]?.slug;
   return (
-    <svg className="absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true">
-      <defs>
-        <pattern id="souk" width="72" height="72" patternUnits="userSpaceOnUse">
-          <path d="M36 6 L66 36 L36 66 L6 36 Z" fill="none" stroke="white" strokeWidth="1.5" />
-          <circle cx="36" cy="36" r="4" fill="white" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#souk)" />
-    </svg>
+    <div className="relative h-[420px] hidden md:block" aria-hidden="true">
+      <div className="absolute top-6 start-4 w-64 rotate-[-6deg] rounded-3xl overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.45)] ring-4 ring-white/10">
+        <ProductArt slug={slugs[0] ?? 'hero-a'} kind={artKind(catOf(0))} title="" className="w-full aspect-[4/5] object-cover" />
+      </div>
+      <div className="absolute top-24 end-8 w-56 rotate-[5deg] rounded-3xl overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.45)] ring-4 ring-white/10">
+        <ProductArt slug={slugs[1] ?? 'hero-b'} kind={artKind(catOf(1))} title="" className="w-full aspect-[4/5]" />
+      </div>
+      <div className="absolute bottom-0 start-32 w-48 rotate-[-2deg] rounded-3xl overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] ring-4 ring-white/10">
+        <ProductArt slug={slugs[2] ?? 'hero-c'} kind={artKind(catOf(2))} title="" className="w-full aspect-[4/5]" />
+      </div>
+    </div>
   );
 }
 
 export default async function HomePage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
   const t = await getTranslations({locale});
-  const [categories, page] = await Promise.all([api.categories(), api.products('?pageSize=8')]);
+  const [categories, page, stores] = await Promise.all([
+    api.categories(),
+    api.products('?pageSize=8'),
+    fetch(`${process.env.BRAND_API_URL ?? 'http://127.0.0.1:3101/api/v1'}/vendors`, {cache: 'no-store'})
+      .then((r) => (r.ok ? (r.json() as Promise<StoreSummary[]>) : null))
+      .catch(() => null),
+  ]);
   const trust = t.raw('hero.trust') as string[];
   const whyKeys = ['escrow', 'local', 'delivery'] as const;
   return (
     <div>
       <section className="relative bg-souk-emerald text-souk-ivory overflow-hidden">
-        <HeroPattern />
         <div className="absolute -top-32 -start-32 w-96 h-96 rounded-full bg-souk-amber/20 blur-3xl" aria-hidden="true" />
         <div className="absolute -bottom-40 -end-24 w-[28rem] h-[28rem] rounded-full bg-souk-emerald-deep/60 blur-3xl" aria-hidden="true" />
-        <div className="relative max-w-6xl mx-auto px-4 py-24 sm:py-28 text-center space-y-8">
-          <h1 className="text-4xl sm:text-6xl font-extrabold leading-[1.15] tracking-tight">{t('hero.title')}</h1>
-          <p className="text-lg sm:text-xl text-souk-sand max-w-2xl mx-auto leading-relaxed">{t('hero.subtitle')}</p>
-          <div className="pt-2">
-            <Link
-              href="/products"
-              className="inline-block bg-souk-amber text-souk-ink font-extrabold rounded-full px-10 py-4 text-lg shadow-[0_10px_30px_-8px_rgba(201,138,45,0.6)] hover:bg-souk-sand hover:scale-[1.03] active:scale-100 transition-all duration-200"
-            >
-              {t('hero.cta')}
-            </Link>
+        <div className="relative max-w-6xl mx-auto px-4 py-20 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8 text-center md:text-start">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.12] tracking-tight">{t('hero.title')}</h1>
+            <p className="text-lg sm:text-xl text-souk-sand leading-relaxed max-w-xl">{t('hero.subtitle')}</p>
+            <div>
+              <Link
+                href="/products"
+                className="inline-block bg-souk-amber text-souk-ink font-extrabold rounded-full px-10 py-4 text-lg shadow-[0_10px_30px_-8px_rgba(201,138,45,0.6)] hover:bg-souk-sand hover:scale-[1.03] active:scale-100 transition-all duration-200"
+              >
+                {t('hero.cta')}
+              </Link>
+            </div>
+            <ul className="flex flex-wrap justify-center md:justify-start gap-x-10 gap-y-3 pt-2 text-sm font-bold text-souk-ivory/90">
+              {trust.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-souk-amber" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="flex flex-wrap justify-center gap-x-10 gap-y-3 pt-4 text-sm font-bold text-souk-ivory/90">
-            {trust.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-souk-amber" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
+          <HeroCollage slugs={(page?.items ?? []).slice(0, 3).map((p) => p.slug)} categories={categories ?? []} />
         </div>
       </section>
+
+      {stores && stores.length > 0 && (
+        <section className="max-w-6xl mx-auto px-4 pt-16">
+          <h2 className="text-3xl font-extrabold mb-8 flex items-center gap-4">
+            <span className="w-1.5 h-8 bg-souk-amber rounded-full" aria-hidden="true" />
+            {t('stores.title')}
+          </h2>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {stores.map((s) => (
+              <VendorCard key={s.id} store={s} locale={locale} productsLabel={t('stores.products')} visitLabel={t('stores.visit')} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {categories && categories.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 pt-16">

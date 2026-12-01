@@ -41,7 +41,17 @@
   },
   "footer": {
     "rights": "Brand demo platform",
-    "note": "All data on this site is fictional and for demonstration only"
+    "note": "All data on this site is fictional and for demonstration only",
+    "columns": {
+      "shop": "Shop",
+      "about": "About"
+    },
+    "links": {
+      "products": "All products",
+      "categories": "Categories",
+      "stores": "Stores"
+    },
+    "aboutText": "A demo platform showing a Syrian clothing marketplace with protected payment and local stores"
   },
   "why": {
     "escrow": {
@@ -56,5 +66,16 @@
       "title": "Fast delivery",
       "body": "Shipping to all governorates with order tracking"
     }
+  },
+  "stores": {
+    "title": "Featured stores",
+    "products": "products",
+    "visit": "Visit store"
+  },
+  "empty": {
+    "products": "No matching products",
+    "productsHint": "Try a different search or another category",
+    "reviews": "No reviews yet",
+    "reviewsHint": "Be the first to share your opinion on this product"
   }
 }

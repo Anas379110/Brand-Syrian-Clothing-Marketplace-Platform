@@ -22,31 +22,53 @@ export default async function LocaleLayout({
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
   return (
     <html lang={locale} dir={dir}>
-      <body className={`${cairo.variable} font-souk min-h-screen flex flex-col`}>
+      <body className={`${cairo.variable} font-souk min-h-screen flex flex-col antialiased`}>
         <NextIntlClientProvider messages={messages}>
-          <div className="bg-souk-amber text-souk-ink text-center text-sm py-1.5 font-semibold">
+          <div className="bg-souk-amber text-souk-ink text-center text-sm py-1.5 font-bold tracking-wide">
             {t('demoBanner')}
           </div>
-          <header className="bg-souk-emerald text-souk-ivory">
+          <header className="bg-souk-emerald text-souk-ivory sticky top-0 z-40 shadow-[0_2px_20px_rgba(8,66,56,0.35)]">
             <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-              <Link href="/" className="flex items-baseline gap-3">
-                <span className="text-2xl font-extrabold tracking-tight">{t('brand')}</span>
-                <span className="text-sm text-souk-sand hidden sm:inline">{t('tagline')}</span>
+              <Link href="/" className="flex items-baseline gap-3 group">
+                <span className="text-2xl font-extrabold tracking-tight group-hover:text-souk-sand transition-colors">{t('brand')}</span>
+                <span className="text-sm text-souk-sand hidden sm:inline font-semibold">{t('tagline')}</span>
               </Link>
-              <nav className="flex items-center gap-5 text-sm font-semibold">
+              <nav className="flex items-center gap-6 text-sm font-bold">
                 <Link href="/" className="hover:text-souk-sand transition-colors">{t('nav.home')}</Link>
                 <Link href="/products" className="hover:text-souk-sand transition-colors">{t('nav.products')}</Link>
-                <Link href="/login" className="bg-souk-ivory text-souk-emerald-deep rounded-full px-4 py-1.5 hover:bg-souk-sand transition-colors">
+                <Link
+                  href="/login"
+                  className="bg-souk-ivory text-souk-emerald-deep rounded-full px-5 py-2 hover:bg-souk-sand active:scale-95 transition-all"
+                >
                   {t('nav.login')}
                 </Link>
               </nav>
             </div>
           </header>
           <main className="flex-1">{children}</main>
-          <footer className="bg-souk-emerald-deep text-souk-ivory mt-16">
-            <div className="max-w-6xl mx-auto px-4 py-8 text-center space-y-2">
-              <p className="font-bold">{t('footer.rights')}</p>
-              <p className="text-sm text-souk-sand">{t('footer.note')}</p>
+          <footer className="bg-souk-emerald-deep text-souk-ivory mt-24">
+            <div className="max-w-6xl mx-auto px-4 py-14 grid gap-10 sm:grid-cols-3">
+              <div className="space-y-4">
+                <p className="text-2xl font-extrabold">{t('brand')}</p>
+                <p className="text-souk-sand leading-relaxed">{t('footer.aboutText')}</p>
+              </div>
+              <div className="space-y-4">
+                <p className="font-extrabold text-lg">{t('footer.columns.shop')}</p>
+                <ul className="space-y-2.5 text-souk-sand font-semibold">
+                  <li><Link href="/products" className="hover:text-souk-ivory transition-colors">{t('footer.links.products')}</Link></li>
+                  <li><Link href="/products" className="hover:text-souk-ivory transition-colors">{t('footer.links.categories')}</Link></li>
+                  <li><Link href="/products" className="hover:text-souk-ivory transition-colors">{t('footer.links.stores')}</Link></li>
+                </ul>
+              </div>
+              <div className="space-y-4">
+                <p className="font-extrabold text-lg">{t('footer.columns.about')}</p>
+                <p className="text-souk-sand leading-relaxed">{t('footer.note')}</p>
+              </div>
+            </div>
+            <div className="border-t border-souk-ivory/10">
+              <div className="max-w-6xl mx-auto px-4 py-5 text-center text-sm text-souk-sand font-semibold">
+                {t('footer.rights')}
+              </div>
             </div>
           </footer>
         </NextIntlClientProvider>
