@@ -110,3 +110,44 @@ describe('vendor onboarding (e2e)', () => {
     expect(res.status).toBe(404);
   });
 });
+
+describe('public store directory', () => {
+  let app: INestApplication;
+  let base: string;
+
+  beforeAll(async () => {
+    if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required');
+    const moduleRef = await Test.createTestingModule({imports: [AppModule]}).compile();
+    app = moduleRef.createNestApplication();
+    app.setGlobalPrefix('api/v1');
+    app.useGlobalPipes(new ValidationPipe({whitelist: true, forbidNonWhitelisted: true, transform: true}));
+    await app.init();
+    const server = await app.listen(0, '127.0.0.1');
+    const address = server.address();
+    if (typeof address === 'string' || !address) throw new Error('no bound address');
+    base = `http://127.0.0.1:${address.port}/api/v1`;
+  }, 30_000);
+
+  afterAll(async () => {
+    await app?.close();
+  });
+
+  it('lists approved stores without auth, with product counts, pending stores hidden', async () => {
+    const res = await fetch(`${base}/vendors`);
+    expect(res.status).toBe(200);
+    const stores = await res.json();
+    expect(Array.isArray(stores)).toBe(true);
+    expect(stores.length).toBeGreaterThan(0);
+    expect(stores.every((s: {status: string}) => s.status === 'APPROVED')).toBe(true);
+    expect(typeof stores[0]._count.products).toBe('number');
+    expect(stores.some((s: {storeName: string}) => s.storeName === 'Pending Store')).toBe(false);
+  });
+
+  it('filters the public product list by vendor slug', async () => {
+    const stores = await (await fetch(`${base}/vendors`)).json();
+    const store = stores.find((s: {slug: string}) => s.slug.startsWith('catalog-store-'));
+    const res = await fetch(`${base}/products?vendor=${store.slug}`);
+    const page = await res.json();
+    expect(page.items.every((p: {vendorId: string}) => p.vendorId === store.id)).toBe(true);
+  });
+});

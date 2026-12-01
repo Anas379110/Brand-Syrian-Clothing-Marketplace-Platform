@@ -103,6 +103,7 @@ export class CatalogService {
     const where: Prisma.ProductWhereInput = {
       status: ProductStatus.ACTIVE,
       ...(query.category ? {category: {slug: query.category}} : {}),
+      ...(query.vendor ? {vendor: {slug: query.vendor}} : {}),
       ...(query.q
         ? {
             OR: [

@@ -104,6 +104,11 @@ export class ListProductsQuery {
   q?: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(60)
+  vendor?: string;
+
+  @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)

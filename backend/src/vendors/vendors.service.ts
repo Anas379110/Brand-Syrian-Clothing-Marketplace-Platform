@@ -49,6 +49,15 @@ export class VendorsService {
     return profile;
   }
 
+  /** Public storefront directory: approved stores with their active product counts. */
+  listPublicStores(): Promise<(VendorProfile & {_count: {products: number}})[]> {
+    return this.prisma.vendorProfile.findMany({
+      where: {status: VendorStatus.APPROVED},
+      orderBy: {createdAt: 'asc'},
+      include: {_count: {select: {products: {where: {status: 'ACTIVE'}}}}},
+    });
+  }
+
   async listByStatus(status?: VendorStatus): Promise<VendorProfile[]> {
     return this.prisma.vendorProfile.findMany({
       where: status ? {status} : {},
