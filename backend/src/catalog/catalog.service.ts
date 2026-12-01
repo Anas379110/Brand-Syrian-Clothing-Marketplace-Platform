@@ -118,7 +118,7 @@ export class CatalogService {
         orderBy: {createdAt: 'desc'},
         skip: (page - 1) * pageSize,
         take: pageSize,
-        include: {images: {orderBy: {position: 'asc'}}},
+        include: {images: {orderBy: {position: 'asc'}}, category: {select: {slug: true}}},
       }),
       this.prisma.product.count({where}),
     ]);
@@ -128,7 +128,7 @@ export class CatalogService {
   async publicBySlug(slug: string): Promise<Product> {
     const product = await this.prisma.product.findFirst({
       where: {slug, status: ProductStatus.ACTIVE},
-      include: {images: {orderBy: {position: 'asc'}}, vendor: {select: {storeName: true, slug: true}}},
+      include: {images: {orderBy: {position: 'asc'}}, category: {select: {slug: true}}, vendor: {select: {storeName: true, slug: true}}},
     });
     if (!product) throw new NotFoundException('product not found');
     return product;

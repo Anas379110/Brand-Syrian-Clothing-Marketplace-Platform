@@ -1,6 +1,7 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '../../../i18n/navigation';
-import {api, formatPrice} from '../../../lib/api';
+import {api} from '../../../lib/api';
+import ProductCard from '../../../components/ProductCard';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,10 +34,10 @@ export default async function ProductsPage({
           name="q"
           defaultValue={q}
           placeholder={t('products.search')}
-          className="flex-1 rounded-full border border-souk-sand bg-white px-5 py-3 focus:outline-none focus:border-souk-emerald"
+          className="flex-1 rounded-full ring-1 ring-souk-sand bg-white px-6 py-3.5 focus:outline-none focus:ring-2 focus:ring-souk-emerald transition-shadow"
         />
         {category && <input type="hidden" name="category" value={category} />}
-        <button type="submit" className="bg-souk-emerald text-souk-ivory font-bold rounded-full px-6 py-3 hover:bg-souk-emerald-deep transition-colors">
+        <button type="submit" className="bg-souk-emerald text-souk-ivory font-bold rounded-full px-7 py-3.5 hover:bg-souk-emerald-deep active:scale-95 transition-all duration-200">
           {t('products.search')}
         </button>
       </form>
@@ -45,7 +46,7 @@ export default async function ProductsPage({
         <div className="flex flex-wrap gap-2">
           <Link
             href="/products"
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold border transition-colors ${!category ? 'bg-souk-emerald text-souk-ivory border-souk-emerald' : 'bg-white border-souk-sand hover:border-souk-emerald'}`}
+            className={`rounded-full px-5 py-2 text-sm font-bold ring-1 transition-all duration-200 ${!category ? 'bg-souk-emerald text-souk-ivory ring-souk-emerald shadow-md' : 'bg-white ring-souk-sand hover:ring-souk-emerald hover:text-souk-emerald'}`}
           >
             {t('products.all')}
           </Link>
@@ -53,7 +54,7 @@ export default async function ProductsPage({
             <Link
               key={c.id}
               href={`/products?category=${c.slug}`}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold border transition-colors ${category === c.slug ? 'bg-souk-emerald text-souk-ivory border-souk-emerald' : 'bg-white border-souk-sand hover:border-souk-emerald'}`}
+              className={`rounded-full px-5 py-2 text-sm font-bold ring-1 transition-all duration-200 ${category === c.slug ? 'bg-souk-emerald text-souk-ivory ring-souk-emerald shadow-md' : 'bg-white ring-souk-sand hover:ring-souk-emerald hover:text-souk-emerald'}`}
             >
               {locale === 'ar' ? c.nameAr : c.nameEn}
             </Link>
@@ -62,42 +63,24 @@ export default async function ProductsPage({
       )}
 
       {data && data.items.length > 0 ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {data.items.map((p) => (
-            <Link
-              key={p.id}
-              href={`/products/${p.slug}`}
-              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow border border-souk-sand"
-            >
-              <div className="aspect-[4/3] bg-souk-sand flex items-center justify-center">
-                <span className="text-5xl text-souk-emerald opacity-40 font-extrabold">{(locale === 'ar' ? p.titleAr : p.titleEn).slice(0, 2)}</span>
-              </div>
-              <div className="p-4 space-y-2">
-                <h3 className="font-bold leading-snug group-hover:text-souk-emerald transition-colors">{locale === 'ar' ? p.titleAr : p.titleEn}</h3>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-souk-emerald font-extrabold text-lg">{formatPrice(p.priceCents, locale)}</span>
-                  <span className="text-xs text-souk-ink/60">{t('products.currency')}</span>
-                </div>
-                <p className={`text-xs font-semibold ${p.stock > 0 ? 'text-souk-emerald' : 'text-souk-amber'}`}>
-                  {p.stock > 0 ? t('products.stock') : t('products.outOfStock')}
-                </p>
-              </div>
-            </Link>
+            <ProductCard key={p.id} product={p} locale={locale} currency={t('products.currency')} stockLabel={t('products.leftInStock')} />
           ))}
         </div>
       ) : (
-        <p className="text-center text-souk-ink/60 py-16">{t('products.empty')}</p>
+        <p className="text-center text-souk-ink/60 py-20 text-lg">{t('products.empty')}</p>
       )}
 
       {totalPages > 1 && (
-        <nav className="flex justify-center gap-2 pt-4">
+        <nav className="flex justify-center gap-2 pt-6">
           {Array.from({length: totalPages}, (_, i) => i + 1).map((p) => (
             <Link
               key={p}
               href={linkFor(p)}
-              className={`w-10 h-10 rounded-full flex items-center justify-center font-bold border transition-colors ${p === currentPage ? 'bg-souk-emerald text-souk-ivory border-souk-emerald' : 'bg-white border-souk-sand hover:border-souk-emerald'}`}
+              className={`w-11 h-11 rounded-full flex items-center justify-center font-extrabold ring-1 transition-all duration-200 ${p === currentPage ? 'bg-souk-emerald text-souk-ivory ring-souk-emerald shadow-md' : 'bg-white ring-souk-sand hover:ring-souk-emerald'}`}
             >
-              {p}
+              {new Intl.NumberFormat(locale === 'ar' ? 'ar-SY' : 'en-US').format(p)}
             </Link>
           ))}
         </nav>

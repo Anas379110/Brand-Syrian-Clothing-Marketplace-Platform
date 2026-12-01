@@ -1,6 +1,8 @@
 import {getTranslations} from 'next-intl/server';
 import {notFound} from 'next/navigation';
-import {api, formatPrice} from '../../../../lib/api';
+import {api} from '../../../../lib/api';
+import ProductArt, {artKind} from '../../../../components/ProductArt';
+import BuyPanel from '../../../../components/BuyPanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,31 +18,45 @@ export default async function ProductPage({
   const title = locale === 'ar' ? product.titleAr : product.titleEn;
   const desc = locale === 'ar' ? product.descAr : product.descEn;
   return (
-    <div className="max-w-5xl mx-auto px-4 py-10 space-y-14">
-      <div className="grid md:grid-cols-2 gap-10">
-        <div className="aspect-square bg-souk-sand rounded-3xl flex items-center justify-center">
-          <span className="text-8xl text-souk-emerald opacity-40 font-extrabold">{title.slice(0, 2)}</span>
-        </div>
+    <div className="max-w-6xl mx-auto px-4 py-10 space-y-16">
+      <div className="grid md:grid-cols-[1.2fr_1fr] gap-10 items-start">
         <div className="space-y-6">
-          <h1 className="text-3xl font-extrabold leading-snug">{title}</h1>
-          {product.vendor && <p className="text-souk-ink/60 font-semibold">{product.vendor.storeName}</p>}
-          <div className="flex items-baseline gap-3">
-            <span className="text-souk-emerald font-extrabold text-4xl">{formatPrice(product.priceCents, locale)}</span>
-            <span className="text-souk-ink/60">{t('products.currency')}</span>
+          <div className="rounded-3xl overflow-hidden ring-1 ring-souk-sand/70 shadow-[0_8px_30px_-12px_rgba(28,36,34,0.15)]">
+            <ProductArt slug={product.slug} kind={artKind(product.category?.slug)} title={title} className="w-full aspect-[4/3]" />
           </div>
-          <p className="leading-relaxed text-souk-ink/80">{desc}</p>
-          <p className={`font-bold ${product.stock > 0 ? 'text-souk-emerald' : 'text-souk-amber'}`}>
-            {product.stock > 0 ? t('products.stock') : t('products.outOfStock')}
-          </p>
-          <p className="text-sm text-souk-ink/60 border border-souk-sand rounded-2xl p-4 bg-white">{t('hero.escrow')}</p>
+          <div className="space-y-4">
+            <h1 className="text-3xl sm:text-4xl font-extrabold leading-snug">{title}</h1>
+            {product.vendor && (
+              <p className="text-souk-ink/60 font-bold">
+                {t('products.soldBy')} <span className="text-souk-emerald">{product.vendor.storeName}</span>
+              </p>
+            )}
+            <p className="leading-loose text-souk-ink/80 text-lg">{desc}</p>
+          </div>
         </div>
+        <BuyPanel
+          locale={locale}
+          slug={product.slug}
+          priceCents={product.priceCents}
+          stock={product.stock}
+          labels={{
+            quantity: t('products.quantity'),
+            buyNow: t('products.buyNow'),
+            loginToBuy: t('products.loginToBuy'),
+            currency: t('products.currency'),
+            inStock: t('products.stock'),
+            outOfStock: t('products.outOfStock'),
+            escrow: t('hero.escrow'),
+          }}
+        />
       </div>
 
-      <section className="space-y-6">
-        <h2 className="text-2xl font-extrabold">
+      <section className="space-y-8 max-w-3xl">
+        <h2 className="text-3xl font-extrabold flex items-center gap-4">
+          <span className="w-1.5 h-8 bg-souk-amber rounded-full" aria-hidden="true" />
           {t('products.reviews')}
           {reviewData && reviewData.summary.count > 0 && reviewData.summary.average !== null && (
-            <span className="text-souk-amber text-lg font-bold ms-3">
+            <span className="text-souk-amber text-xl font-bold">
               {'★'.repeat(Math.round(reviewData.summary.average))}
               <span className="text-souk-ink/50 text-sm font-semibold ms-2">
                 {new Intl.NumberFormat(locale === 'ar' ? 'ar-SY' : 'en-US').format(reviewData.summary.count)}
@@ -51,12 +67,12 @@ export default async function ProductPage({
         {reviewData && reviewData.reviews.length > 0 ? (
           <ul className="space-y-4">
             {reviewData.reviews.map((r) => (
-              <li key={r.id} className="bg-white border border-souk-sand rounded-2xl p-5 space-y-2">
+              <li key={r.id} className="bg-white ring-1 ring-souk-sand/70 rounded-3xl p-6 space-y-3 hover:shadow-md transition-shadow">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold">{r.author.displayName}</span>
-                  <span className="text-souk-amber font-extrabold">{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span>
+                  <span className="font-extrabold">{r.author.displayName}</span>
+                  <span className="text-souk-amber font-extrabold tracking-wide">{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</span>
                 </div>
-                <p className="text-souk-ink/80">{r.body}</p>
+                <p className="text-souk-ink/80 leading-relaxed">{r.body}</p>
               </li>
             ))}
           </ul>

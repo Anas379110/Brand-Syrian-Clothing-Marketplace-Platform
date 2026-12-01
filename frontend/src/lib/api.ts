@@ -13,6 +13,7 @@ export interface Product {
   stock: number;
   status: string;
   images?: ProductImage[];
+  category?: {slug: string};
   vendor?: {storeName: string; slug: string};
 }
 export interface ProductPage {items: Product[]; page: number; pageSize: number; total: number}

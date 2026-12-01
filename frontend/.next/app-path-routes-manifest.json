@@ -1,7 +1,7 @@
 {
-  "/manifest.webmanifest/route": "/manifest.webmanifest",
   "/_not-found/page": "/_not-found",
-  "/[locale]/page": "/[locale]",
+  "/manifest.webmanifest/route": "/manifest.webmanifest",
+  "/[locale]/products/page": "/[locale]/products",
   "/[locale]/products/[slug]/page": "/[locale]/products/[slug]",
-  "/[locale]/products/page": "/[locale]/products"
+  "/[locale]/page": "/[locale]"
 }
