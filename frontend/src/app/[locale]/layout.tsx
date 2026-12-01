@@ -1,14 +1,20 @@
 import type {Metadata} from 'next';
+import {Suspense} from 'react';
 import {Cairo} from 'next/font/google';
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages, getTranslations} from 'next-intl/server';
 import {Link} from '../../i18n/navigation';
+import LocaleSwitcher from '../../components/LocaleSwitcher';
 import {currentUser} from '../../lib/session';
 import '../globals.css';
 
 const cairo = Cairo({subsets: ['arabic', 'latin'], variable: '--font-cairo'});
 
-export const metadata: Metadata = {title: 'براند — سوق الملابس السوري'};
+export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
+  const {locale} = await params;
+  const t = await getTranslations({locale});
+  return {title: `${t('brand')} — ${t('tagline')}`};
+}
 
 export default async function LocaleLayout({
   children,
@@ -32,7 +38,7 @@ export default async function LocaleLayout({
                 <span className="text-2xl font-extrabold tracking-tight group-hover:text-souk-sand transition-colors">{t('brand')}</span>
                 <span className="text-sm text-souk-sand hidden sm:inline font-semibold">{t('tagline')}</span>
               </Link>
-              <nav className="flex items-center gap-6 text-sm font-bold">
+              <nav className="flex items-center gap-3 sm:gap-6 text-sm font-bold">
                 <Link href="/" className="hover:text-souk-sand transition-colors">{t('nav.home')}</Link>
                 <Link href="/products" className="hover:text-souk-sand transition-colors">{t('nav.products')}</Link>
                 {user?.role === 'ADMIN' && (
@@ -45,6 +51,9 @@ export default async function LocaleLayout({
                     {t('nav.dashboard')}
                   </Link>
                 )}
+                <Suspense fallback={null}>
+                  <LocaleSwitcher />
+                </Suspense>
                 {user ? (
                   <Link
                     href="/orders"
