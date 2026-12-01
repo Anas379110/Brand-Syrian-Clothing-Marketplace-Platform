@@ -114,6 +114,13 @@ describe('vendor onboarding (e2e)', () => {
 describe('public store directory', () => {
   let app: INestApplication;
   let base: string;
+  // Own fixtures: this block must never depend on another suite's data.
+  // It previously looked up catalog.e2e's catalog-store-* vendor, which only
+  // existed when an earlier run's leftovers were still in the database; on a
+  // clean database the lookup raced the other suite and returned undefined.
+  const stamp = Date.now();
+  const storeSlug = `dir-store-${stamp}`;
+  let storeId = '';
 
   beforeAll(async () => {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required');
@@ -126,6 +133,25 @@ describe('public store directory', () => {
     const address = server.address();
     if (typeof address === 'string' || !address) throw new Error('no bound address');
     base = `http://127.0.0.1:${address.port}/api/v1`;
+    const prisma = app.get(PrismaService);
+    const hash = await bcrypt.hash('correct-horse-9', 10);
+    const user = await prisma.user.create({
+      data: {email: `dir-vendor-${stamp}@example.test`, passwordHash: hash, displayName: 'Dir Vendor', role: Role.VENDOR},
+    });
+    const store = await prisma.vendorProfile.create({
+      data: {userId: user.id, storeName: 'Directory Store', slug: storeSlug, status: 'APPROVED'},
+    });
+    storeId = store.id;
+    const category = await prisma.category.create({
+      data: {slug: `dir-cat-${stamp}`, nameAr: 'فئة المتجر', nameEn: 'Store Category'},
+    });
+    await prisma.product.create({
+      data: {
+        vendorId: store.id, categoryId: category.id, slug: `dir-product-${stamp}`,
+        titleAr: 'منتج المتجر', titleEn: 'Store Product', descAr: '', descEn: '',
+        priceCents: 1000, stock: 5, status: 'ACTIVE',
+      },
+    });
   }, 30_000);
 
   afterAll(async () => {
@@ -144,10 +170,9 @@ describe('public store directory', () => {
   });
 
   it('filters the public product list by vendor slug', async () => {
-    const stores = await (await fetch(`${base}/vendors`)).json();
-    const store = stores.find((s: {slug: string}) => s.slug.startsWith('catalog-store-'));
-    const res = await fetch(`${base}/products?vendor=${store.slug}`);
+    const res = await fetch(`${base}/products?vendor=${storeSlug}`);
     const page = await res.json();
-    expect(page.items.every((p: {vendorId: string}) => p.vendorId === store.id)).toBe(true);
+    expect(page.total).toBeGreaterThan(0);
+    expect(page.items.every((p: {vendorId: string}) => p.vendorId === storeId)).toBe(true);
   });
 });
