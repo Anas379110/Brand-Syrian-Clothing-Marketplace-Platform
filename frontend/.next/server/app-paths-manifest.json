@@ -1,7 +1,13 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
+  "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/auth/logout/route": "app/api/auth/logout/route.js",
+  "/api/auth/register/route": "app/api/auth/register/route.js",
   "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
+  "/[locale]/login/page": "app/[locale]/login/page.js",
+  "/[locale]/orders/page": "app/[locale]/orders/page.js",
   "/[locale]/products/[slug]/page": "app/[locale]/products/[slug]/page.js",
-  "/[locale]/page": "app/[locale]/page.js",
-  "/[locale]/products/page": "app/[locale]/products/page.js"
+  "/[locale]/products/page": "app/[locale]/products/page.js",
+  "/[locale]/register/page": "app/[locale]/register/page.js",
+  "/[locale]/page": "app/[locale]/page.js"
 }

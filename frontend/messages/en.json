@@ -77,5 +77,62 @@
     "productsHint": "Try a different search or another category",
     "reviews": "No reviews yet",
     "reviewsHint": "Be the first to share your opinion on this product"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back to Brand",
+      "submit": "Sign in",
+      "noAccount": "No account yet",
+      "createOne": "Create one"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Join the Syrian clothing market",
+      "submit": "Create account",
+      "haveAccount": "Already have an account",
+      "signIn": "Sign in"
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "displayName": "Display name"
+    },
+    "errors": {
+      "invalid": "Invalid email or password",
+      "conflict": "This email is already registered",
+      "generic": "Something went wrong please try again"
+    },
+    "demo": {
+      "title": "Demo accounts",
+      "buyer": "Buyer",
+      "vendor1": "Azyaa Alsham store",
+      "vendor2": "Lamsat Alsharq store",
+      "hint": "Tap an account to fill its credentials"
+    }
+  },
+  "orders": {
+    "title": "My orders",
+    "empty": "No orders yet",
+    "emptyHint": "Browse the products and place your first order",
+    "order": "Order",
+    "items": "items",
+    "total": "Total",
+    "escrow": "Payment",
+    "signInPrompt": "Sign in to view your orders",
+    "status": {
+      "PENDING": "Under review",
+      "CONFIRMED": "Confirmed",
+      "SHIPPED": "Shipped",
+      "DELIVERED": "Delivered",
+      "DISPUTED": "Disputed",
+      "CANCELLED": "Cancelled",
+      "REFUNDED": "Refunded"
+    },
+    "escrowStatus": {
+      "HELD": "Safely held",
+      "RELEASED": "Released",
+      "REFUNDED": "Refunded"
+    }
   }
 }

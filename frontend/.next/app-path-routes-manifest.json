@@ -1,7 +1,13 @@
 {
   "/_not-found/page": "/_not-found",
+  "/api/auth/login/route": "/api/auth/login",
+  "/api/auth/logout/route": "/api/auth/logout",
+  "/api/auth/register/route": "/api/auth/register",
   "/manifest.webmanifest/route": "/manifest.webmanifest",
+  "/[locale]/login/page": "/[locale]/login",
+  "/[locale]/orders/page": "/[locale]/orders",
   "/[locale]/products/[slug]/page": "/[locale]/products/[slug]",
-  "/[locale]/page": "/[locale]",
-  "/[locale]/products/page": "/[locale]/products"
+  "/[locale]/products/page": "/[locale]/products",
+  "/[locale]/register/page": "/[locale]/register",
+  "/[locale]/page": "/[locale]"
 }
