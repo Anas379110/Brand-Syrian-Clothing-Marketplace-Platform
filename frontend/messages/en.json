@@ -1,0 +1,15 @@
+{
+  "brand": "Brand",
+  "tagline": "Syrian Clothing Market",
+  "demoBanner": "Demo build with fictional data",
+  "nav": {"home": "Home", "products": "Products", "login": "Sign in", "register": "Create account"},
+  "hero": {
+    "title": "Syrian fashion from local stores",
+    "subtitle": "One marketplace connecting sellers and buyers with protected payment",
+    "cta": "Browse products",
+    "escrow": "Payment held safely until you receive your order"
+  },
+  "sections": {"featured": "Featured products", "categories": "Categories", "latest": "New arrivals"},
+  "products": {"search": "Search for a product", "all": "All", "stock": "In stock", "outOfStock": "Out of stock", "reviews": "Reviews", "currency": "SYP", "empty": "No matching products"},
+  "footer": {"rights": "Brand demo platform", "note": "All data on this site is fictional and for demonstration only"}
+}

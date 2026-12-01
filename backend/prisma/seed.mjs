@@ -36,11 +36,11 @@ const run = async () => {
   };
 
   const vendorA = await mkVendor(
-    'vendor-sham@demo.brand.local', 'بائع تجريبي', 'أزياء الشام (تجريبية)', 'azya-alsham-demo',
+    'vendor-sham@demo.brand.local', 'بائع تجريبي', 'أزياء الشام تجريبية', 'azya-alsham-demo',
     'متجر تجريبي ببيانات وهمية لعرض المنصة',
   );
   const vendorB = await mkVendor(
-    'vendor-sharq@demo.brand.local', 'بائعة تجريبية', 'لمسة الشرق (تجريبية)', 'lamsat-alsharq-demo',
+    'vendor-sharq@demo.brand.local', 'بائعة تجريبية', 'لمسة الشرق تجريبية', 'lamsat-alsharq-demo',
     'متجر تجريبي ببيانات وهمية لعرض المنصة',
   );
 
@@ -52,10 +52,10 @@ const run = async () => {
 
   const mkCat = (slug, nameAr, nameEn) =>
     prisma.category.upsert({where: {slug}, update: {}, create: {slug, nameAr, nameEn}});
-  const shirts = await mkCat('shirts-demo', 'قمصان (تجريبية)', 'Shirts (Demo)');
-  const dresses = await mkCat('dresses-demo', 'فساتين (تجريبية)', 'Dresses (Demo)');
-  const shoes = await mkCat('shoes-demo', 'أحذية (تجريبية)', 'Shoes (Demo)');
-  const accessories = await mkCat('accessories-demo', 'إكسسوارات (تجريبية)', 'Accessories (Demo)');
+  const shirts = await mkCat('shirts-demo', 'قمصان تجريبية', 'Shirts Demo');
+  const dresses = await mkCat('dresses-demo', 'فساتين تجريبية', 'Dresses Demo');
+  const shoes = await mkCat('shoes-demo', 'أحذية تجريبية', 'Shoes Demo');
+  const accessories = await mkCat('accessories-demo', 'إكسسوارات تجريبية', 'Accessories Demo');
 
   const products = [
     [vendorA, shirts, 'demo-cotton-shirt', 'قميص قطني كلاسيكي', 'Classic Cotton Shirt', 145_000, 25],
@@ -105,7 +105,7 @@ const run = async () => {
   const reviewExists = await prisma.review.findFirst({where: {productId: created[0].id, authorId: buyer.id}});
   if (!reviewExists) {
     await prisma.review.create({
-      data: {productId: created[0].id, authorId: buyer.id, rating: 5, body: 'تقييم تجريبي: جودة ممتازة (بيانات وهمية)'},
+      data: {productId: created[0].id, authorId: buyer.id, rating: 5, body: 'تقييم تجريبي جودة ممتازة بيانات وهمية'},
     });
   }
 
