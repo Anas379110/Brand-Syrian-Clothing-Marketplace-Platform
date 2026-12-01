@@ -8,7 +8,8 @@
     "login": "Sign in",
     "register": "Create account",
     "orders": "My orders",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "admin": "Admin"
   },
   "hero": {
     "title": "Syrian fashion from local stores",
@@ -204,6 +205,41 @@
       "ship": "Mark shipped",
       "buyer": "Buyer",
       "city": "City"
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "subtitle": "Approve stores, resolve disputes, manage categories",
+    "adminsOnly": "This area is for platform administration",
+    "statsPendingVendors": "Pending applications",
+    "statsDisputes": "Open disputes",
+    "statsOrders": "All orders",
+    "vendorsCta": "Stores",
+    "ordersCta": "Orders and disputes",
+    "categoriesCta": "Categories",
+    "vendors": {
+      "title": "Stores",
+      "store": "store",
+      "products": "products",
+      "approve": "Approve",
+      "suspend": "Suspend"
+    },
+    "orders": {
+      "title": "Orders and disputes",
+      "empty": "No orders",
+      "refund": "Refund buyer",
+      "release": "Release to store",
+      "notePlaceholder": "Optional decision note",
+      "escrow": "Escrow"
+    },
+    "categories": {
+      "title": "Categories",
+      "slug": "Latin slug",
+      "nameAr": "Arabic name",
+      "nameEn": "English name",
+      "submit": "Add category",
+      "error": "Could not add the category",
+      "empty": "No categories"
     }
   }
 }

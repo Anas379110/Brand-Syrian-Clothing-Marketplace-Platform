@@ -22,7 +22,7 @@ const run = async () => {
     create: {email: ADMIN_EMAIL, passwordHash: adminHash, displayName: 'مشرف تجريبي', role: 'ADMIN'},
   });
 
-  const mkVendor = async (email, name, storeName, slug, bio) => {
+  const mkVendor = async (email, name, storeName, slug, bio, status = 'APPROVED') => {
     const user = await prisma.user.upsert({
       where: {email},
       update: {},
@@ -31,7 +31,7 @@ const run = async () => {
     return prisma.vendorProfile.upsert({
       where: {userId: user.id},
       update: {},
-      create: {userId: user.id, storeName, slug, bio, status: 'APPROVED'},
+      create: {userId: user.id, storeName, slug, bio, status},
     });
   };
 
@@ -42,6 +42,12 @@ const run = async () => {
   const vendorB = await mkVendor(
     'vendor-sharq@demo.brand.local', 'بائعة تجريبية', 'لمسة الشرق تجريبية', 'lamsat-alsharq-demo',
     'متجر تجريبي ببيانات وهمية لعرض المنصة',
+  );
+
+  // A fictional pending application so the admin approvals screen has content.
+  await mkVendor(
+    'vendor-haleb@demo.brand.local', 'صاحب ورشة تجريبي', 'ورشة حلب تجريبية', 'wrshat-haleb-demo',
+    'طلب انضمام تجريبي ببيانات وهمية لعرض شاشة الاعتمادات', 'PENDING',
   );
 
   const buyer = await prisma.user.upsert({
@@ -56,6 +62,7 @@ const run = async () => {
   const dresses = await mkCat('dresses-demo', 'فساتين تجريبية', 'Dresses Demo');
   const shoes = await mkCat('shoes-demo', 'أحذية تجريبية', 'Shoes Demo');
   const accessories = await mkCat('accessories-demo', 'إكسسوارات تجريبية', 'Accessories Demo');
+  await mkCat('sportswear-demo', 'ملابس رياضية تجريبية', 'Sportswear Demo');
 
   const products = [
     [vendorA, shirts, 'demo-cotton-shirt', 'قميص قطني كلاسيكي', 'Classic Cotton Shirt', 145_000, 25],
@@ -87,6 +94,8 @@ const run = async () => {
   const orderSeeds = [
     {items: [[created[0], 1], [created[2], 1]], status: 'DELIVERED', escrow: 'RELEASED', ref: 'SIM-DEMO-RELEASED'},
     {items: [[created[3], 1]], status: 'SHIPPED', escrow: 'HELD', ref: 'SIM-DEMO-HELD'},
+    // A fictional disputed order with held escrow for the admin disputes screen.
+    {items: [[created[4], 1]], status: 'DISPUTED', escrow: 'HELD', ref: 'SIM-DEMO-DISPUTED'},
   ];
   for (const seed of orderSeeds) {
     const exists = await prisma.escrowPayment.findUnique({where: {providerRef: seed.ref}});

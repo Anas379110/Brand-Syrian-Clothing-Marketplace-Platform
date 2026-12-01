@@ -38,6 +38,11 @@ export default async function LocaleLayout({
               <nav className="flex items-center gap-6 text-sm font-bold">
                 <Link href="/" className="hover:text-souk-sand transition-colors">{t('nav.home')}</Link>
                 <Link href="/products" className="hover:text-souk-sand transition-colors">{t('nav.products')}</Link>
+                {user?.role === 'ADMIN' && (
+                  <Link href="/admin" className="hover:text-souk-sand transition-colors">
+                    {t('nav.admin')}
+                  </Link>
+                )}
                 {user?.role === 'VENDOR' && (
                   <Link href="/dashboard" className="hover:text-souk-sand transition-colors">
                     {t('nav.dashboard')}
