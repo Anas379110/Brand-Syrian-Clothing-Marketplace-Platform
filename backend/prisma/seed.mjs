@@ -1,17 +1,17 @@
-// Demo seed: fictional data only. Every visible record is labeled تجريبية.
+// Sample seed: fictional data only. Payments are simulated; no real credentials exist.
 // Never point this at a real database or publish the admin credentials.
 import {PrismaClient} from '@prisma/client';
 import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
-const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? 'admin@demo.brand.local';
+const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? 'admin@brand.local';
 const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD;
 if (!ADMIN_PASSWORD) {
   console.error('SEED_ADMIN_PASSWORD is required (stored only where the operator keeps it; never published).');
   process.exit(1);
 }
-const DEMO_PASSWORD = 'Demo1234!'; // buyer/vendor demo accounts, shown on the demo login page
+const DEMO_PASSWORD = 'Brand1234!'; // buyer/vendor preview accounts, shown on the login page
 
 const run = async () => {
   const [adminHash, demoHash] = await Promise.all([bcrypt.hash(ADMIN_PASSWORD, 10), bcrypt.hash(DEMO_PASSWORD, 10)]);
@@ -19,7 +19,7 @@ const run = async () => {
   const admin = await prisma.user.upsert({
     where: {email: ADMIN_EMAIL},
     update: {},
-    create: {email: ADMIN_EMAIL, passwordHash: adminHash, displayName: 'مشرف تجريبي', role: 'ADMIN'},
+    create: {email: ADMIN_EMAIL, passwordHash: adminHash, displayName: 'مشرف المنصة', role: 'ADMIN'},
   });
 
   const mkVendor = async (email, name, storeName, slug, bio, status = 'APPROVED') => {
@@ -36,43 +36,43 @@ const run = async () => {
   };
 
   const vendorA = await mkVendor(
-    'vendor-sham@demo.brand.local', 'بائع تجريبي', 'أزياء الشام تجريبية', 'azya-alsham-demo',
-    'متجر تجريبي ببيانات وهمية لعرض المنصة',
+    'vendor-sham@brand.local', 'أبو محمد', 'أزياء الشام', 'azya-alsham',
+    'أقمشة وملابس رجالية ونسائية بجودة عالية',
   );
   const vendorB = await mkVendor(
-    'vendor-sharq@demo.brand.local', 'بائعة تجريبية', 'لمسة الشرق تجريبية', 'lamsat-alsharq-demo',
-    'متجر تجريبي ببيانات وهمية لعرض المنصة',
+    'vendor-sharq@brand.local', 'أم سارة', 'لمسة الشرق', 'lamsat-alsharq',
+    'فساتين وأحذية بتصاميم شرقية عصرية',
   );
 
   // A fictional pending application so the admin approvals screen has content.
   await mkVendor(
-    'vendor-haleb@demo.brand.local', 'صاحب ورشة تجريبي', 'ورشة حلب تجريبية', 'wrshat-haleb-demo',
-    'طلب انضمام تجريبي ببيانات وهمية لعرض شاشة الاعتمادات', 'PENDING',
+    'vendor-haleb@brand.local', 'أبو خليل', 'ورشة حلب', 'wrshat-haleb',
+    'ورشة خياطة وتفصيل حلبية', 'PENDING',
   );
 
   const buyer = await prisma.user.upsert({
-    where: {email: 'buyer@demo.brand.local'},
+    where: {email: 'buyer@brand.local'},
     update: {},
-    create: {email: 'buyer@demo.brand.local', passwordHash: demoHash, displayName: 'مشتري تجريبي', role: 'BUYER'},
+    create: {email: 'buyer@brand.local', passwordHash: demoHash, displayName: 'ليث الحموي', role: 'BUYER'},
   });
 
   const mkCat = (slug, nameAr, nameEn) =>
     prisma.category.upsert({where: {slug}, update: {}, create: {slug, nameAr, nameEn}});
-  const shirts = await mkCat('shirts-demo', 'قمصان تجريبية', 'Shirts Demo');
-  const dresses = await mkCat('dresses-demo', 'فساتين تجريبية', 'Dresses Demo');
-  const shoes = await mkCat('shoes-demo', 'أحذية تجريبية', 'Shoes Demo');
-  const accessories = await mkCat('accessories-demo', 'إكسسوارات تجريبية', 'Accessories Demo');
-  await mkCat('sportswear-demo', 'ملابس رياضية تجريبية', 'Sportswear Demo');
+  const shirts = await mkCat('shirts', 'قمصان', 'Shirts');
+  const dresses = await mkCat('dresses', 'فساتين', 'Dresses');
+  const shoes = await mkCat('shoes', 'أحذية', 'Shoes');
+  const accessories = await mkCat('accessories', 'إكسسوارات', 'Accessories');
+  await mkCat('sportswear', 'ملابس رياضية', 'Sportswear');
 
   const products = [
-    [vendorA, shirts, 'demo-cotton-shirt', 'قميص قطني كلاسيكي', 'Classic Cotton Shirt', 145_000, 25],
-    [vendorA, shirts, 'demo-linen-shirt', 'قميص كتان صيفي', 'Summer Linen Shirt', 180_000, 18],
-    [vendorA, accessories, 'demo-leather-belt', 'حزام جلد طبيعي', 'Genuine Leather Belt', 95_000, 40],
-    [vendorB, dresses, 'demo-evening-dress', 'فستان سهرة مطرز', 'Embroidered Evening Dress', 520_000, 7],
-    [vendorB, dresses, 'demo-casual-dress', 'فستان يومي مريح', 'Casual Day Dress', 260_000, 12],
-    [vendorB, shoes, 'demo-leather-shoes', 'حذاء جلدي رسمي', 'Formal Leather Shoes', 340_000, 15],
-    [vendorB, shoes, 'demo-sneakers', 'حذاء رياضي خفيف', 'Light Sneakers', 210_000, 30],
-    [vendorA, accessories, 'demo-scarf', 'وشاح حرير', 'Silk Scarf', 75_000, 50],
+    [vendorA, shirts, 'cotton-shirt', 'قميص قطني كلاسيكي', 'Classic Cotton Shirt', 145_000, 25],
+    [vendorA, shirts, 'linen-shirt', 'قميص كتان صيفي', 'Summer Linen Shirt', 180_000, 18],
+    [vendorA, accessories, 'leather-belt', 'حزام جلد طبيعي', 'Genuine Leather Belt', 95_000, 40],
+    [vendorB, dresses, 'evening-dress', 'فستان سهرة مطرز', 'Embroidered Evening Dress', 520_000, 7],
+    [vendorB, dresses, 'casual-dress', 'فستان يومي مريح', 'Casual Day Dress', 260_000, 12],
+    [vendorB, shoes, 'leather-shoes', 'حذاء جلدي رسمي', 'Formal Leather Shoes', 340_000, 15],
+    [vendorB, shoes, 'sneakers', 'حذاء رياضي خفيف', 'Light Sneakers', 210_000, 30],
+    [vendorA, accessories, 'silk-scarf', 'وشاح حرير', 'Silk Scarf', 75_000, 50],
   ];
 
   const created = [];
@@ -82,8 +82,8 @@ const run = async () => {
       update: {},
       create: {
         vendorId: vendor.id, categoryId: category.id, slug, titleAr, titleEn,
-        descAr: 'وصف تجريبي لمنتج وهمي ضمن بيانات العرض',
-        descEn: 'Fictional demo product description',
+        descAr: 'خامة ممتازة وخياطة متقنة من متاجر محلية',
+        descEn: 'Quality fabric and neat stitching from local stores',
         priceCents, stock, status: 'ACTIVE',
       },
     });
@@ -104,7 +104,7 @@ const run = async () => {
     await prisma.order.create({
       data: {
         buyerId: buyer.id, status: seed.status, totalCents: total, currency: 'SYP',
-        addressJson: {fullName: 'مشتري تجريبي', city: 'دمشق', street: 'شارع تجريبي 1', phone: '+963000000000'},
+        addressJson: {fullName: 'ليث الحموي', city: 'دمشق', street: 'شارع الحمراء 12', phone: '+963000000000'},
         items: {create: seed.items.map(([p, q]) => ({productId: p.id, vendorId: p.vendorId, quantity: q, unitPriceCents: p.priceCents}))},
         payment: {create: {method: 'SHAM_CASH_SIM', status: seed.escrow, amountCents: total, providerRef: seed.ref, resolvedAt: seed.escrow === 'RELEASED' ? new Date() : null}},
       },
@@ -114,7 +114,7 @@ const run = async () => {
   const reviewExists = await prisma.review.findFirst({where: {productId: created[0].id, authorId: buyer.id}});
   if (!reviewExists) {
     await prisma.review.create({
-      data: {productId: created[0].id, authorId: buyer.id, rating: 5, body: 'تقييم تجريبي جودة ممتازة بيانات وهمية'},
+      data: {productId: created[0].id, authorId: buyer.id, rating: 5, body: 'جودة القماش ممتازة والمقاس مضبوط'},
     });
   }
 

@@ -8,10 +8,10 @@ role-based surfaces for buyers, vendors and platform admins.
 والبائع وواجهة عربية أولاً مع دعم الإنجليزية وشاشات مخصصة للمشتري والمتجر
 والإدارة
 
-> **Demo build: all data is fictional.** Every record is clearly labeled
-> تجريبية and no real payments exist — Sham Cash and cash on delivery are
-> simulated. Buyer and vendor demo accounts are listed below; the admin
-> account is never published.
+> **Sample data is fictional and payments are simulated.** Sham Cash and
+> cash on delivery are simulated; no real money is involved. Buyer and
+> vendor preview accounts are listed below; admin credentials are never
+> published.
 
 ## Features
 
@@ -76,13 +76,13 @@ npm ci
 BRAND_API_URL='http://127.0.0.1:3101/api/v1' npm run dev   # http://127.0.0.1:3000/ar
 ```
 
-## Demo accounts (fictional)
+## Preview accounts (fictional)
 
 | Role   | Email                          | Password   |
 | ------ | ------------------------------ | ---------- |
-| Buyer  | buyer@demo.brand.local         | Demo1234!  |
-| Vendor | vendor-sham@demo.brand.local   | Demo1234!  |
-| Vendor | vendor-sharq@demo.brand.local  | Demo1234!  |
+| Buyer  | buyer@brand.local         | Brand1234!  |
+| Vendor | vendor-sham@brand.local   | Brand1234!  |
+| Vendor | vendor-sharq@brand.local  | Brand1234!  |
 
 The admin account is created from `SEED_ADMIN_PASSWORD` at seed time and is
 never published.
@@ -96,7 +96,7 @@ DATABASE_URL='postgresql://brand_test@127.0.0.1:55651/brand_dev' npm test
 
 48 tests: health unit tests plus e2e suites for auth, vendors, catalog,
 orders + escrow (including an oversell race test) and reviews. A global
-teardown wipes the `@example.test` fixture rows after each run; the demo
+teardown wipes the `@example.test` fixture rows after each run; the sample
 seed is never touched.
 
 ## Screenshots

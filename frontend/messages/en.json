@@ -1,7 +1,6 @@
 {
   "brand": "Brand",
   "tagline": "Syrian Clothing Market",
-  "demoBanner": "Demo build with fictional data",
   "nav": {
     "home": "Home",
     "products": "Products",
@@ -43,8 +42,8 @@
     "soldBy": "Sold by"
   },
   "footer": {
-    "rights": "Brand demo platform",
-    "note": "All data on this site is fictional and for demonstration only",
+    "rights": "Brand marketplace",
+    "note": "Local clothing stores in one marketplace",
     "columns": {
       "shop": "Shop",
       "about": "About"
@@ -54,7 +53,7 @@
       "categories": "Categories",
       "stores": "Stores"
     },
-    "aboutText": "A demo platform showing a Syrian clothing marketplace with protected payment and local stores"
+    "aboutText": "A Syrian clothing marketplace with protected payments and local stores"
   },
   "why": {
     "escrow": {
@@ -107,11 +106,11 @@
       "generic": "Something went wrong please try again"
     },
     "demo": {
-      "title": "Demo accounts",
+      "title": "Preview accounts",
       "buyer": "Buyer",
       "vendor1": "Azyaa Alsham store",
       "vendor2": "Lamsat Alsharq store",
-      "hint": "Tap an account to fill its credentials"
+      "hint": "Ready-made accounts for exploring the platform"
     }
   },
   "orders": {
@@ -148,7 +147,7 @@
     "payment": "Payment method",
     "shamCash": "Sham Cash",
     "cod": "Cash on delivery",
-    "simulated": "Simulated demo payment involving no real money",
+    "simulated": "Simulated payment; no real money is involved",
     "placeOrder": "Place order"
   },
   "dashboard": {

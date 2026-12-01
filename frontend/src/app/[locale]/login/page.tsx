@@ -27,9 +27,9 @@ export default async function LoginPage({params}: {params: Promise<{locale: stri
               title: t('auth.demo.title'),
               hint: t('auth.demo.hint'),
               accounts: [
-                {label: t('auth.demo.buyer'), email: 'buyer@demo.brand.local'},
-                {label: t('auth.demo.vendor1'), email: 'vendor-sham@demo.brand.local'},
-                {label: t('auth.demo.vendor2'), email: 'vendor-sharq@demo.brand.local'},
+                {label: t('auth.demo.buyer'), email: 'buyer@brand.local'},
+                {label: t('auth.demo.vendor1'), email: 'vendor-sham@brand.local'},
+                {label: t('auth.demo.vendor2'), email: 'vendor-sharq@brand.local'},
               ],
             },
           }}

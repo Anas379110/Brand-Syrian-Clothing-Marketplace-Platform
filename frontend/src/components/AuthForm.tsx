@@ -8,7 +8,7 @@ interface DemoAccount {
   email: string;
 }
 
-const DEMO_PASSWORD = 'Demo1234!';
+const DEMO_PASSWORD = 'Brand1234!';
 
 export default function AuthForm({
   locale,

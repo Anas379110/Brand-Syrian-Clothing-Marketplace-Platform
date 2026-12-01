@@ -2,9 +2,9 @@ import type {MetadataRoute} from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'براند — سوق الملابس السوري (تجريبي)',
+    name: 'براند — سوق الملابس السوري',
     short_name: 'براند',
-    description: 'منصة تجريبية ببيانات وهمية — Fictional demo marketplace',
+    description: 'سوق سوري للملابس متعدد المتاجر — Multi-vendor Syrian clothing marketplace',
     start_url: '/ar',
     display: 'standalone',
     dir: 'rtl',

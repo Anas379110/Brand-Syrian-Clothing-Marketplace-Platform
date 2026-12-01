@@ -1,7 +1,7 @@
 # Brand Marketplace Backend
 
 NestJS 11 + Express 5 + Prisma 5 (PostgreSQL) backend for the fictional Syrian
-clothing marketplace demo. All data is fictional and labeled (تجريبية).
+clothing marketplace. Sample data is fictional; payments are simulated.
 
 ## Setup
 
@@ -9,13 +9,13 @@ clothing marketplace demo. All data is fictional and labeled (تجريبية).
 npm install
 cp .env.example .env        # fill DATABASE_URL and JWT_SECRET (local only)
 npx prisma migrate deploy   # apply the schema
-SEED_ADMIN_PASSWORD='<kept-private>' npm run seed   # fictional demo data
+SEED_ADMIN_PASSWORD='<kept-private>' npm run seed   # fictional sample data
 npm run start:dev           # or: npm run build && node dist/src/main.js
 ```
 
 Health check: `GET /api/v1/health` (public).
 
-Demo logins (buyer + both vendors) share the password `Demo1234!`; the admin
+Preview logins (buyer + both vendors) share the password `Brand1234!`; the admin
 password is never published — it comes from `SEED_ADMIN_PASSWORD` at seed time.
 
 ## Tests

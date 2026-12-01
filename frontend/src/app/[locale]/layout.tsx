@@ -26,9 +26,6 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dir}>
       <body className={`${cairo.variable} font-souk min-h-screen flex flex-col antialiased`}>
         <NextIntlClientProvider messages={messages}>
-          <div className="bg-souk-amber text-souk-ink text-center text-sm py-1.5 font-bold tracking-wide">
-            {t('demoBanner')}
-          </div>
           <header className="bg-souk-emerald text-souk-ivory sticky top-0 z-40 shadow-[0_2px_20px_rgba(8,66,56,0.35)]">
             <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
               <Link href="/" className="flex items-baseline gap-3 group">
