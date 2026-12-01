@@ -1,0 +1,244 @@
+{
+  "brand": "Brand",
+  "tagline": "Syrian Clothing Market",
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "login": "Sign in",
+    "register": "Create account",
+    "orders": "My orders",
+    "dashboard": "Dashboard",
+    "admin": "Admin"
+  },
+  "hero": {
+    "title": "Syrian fashion from local stores",
+    "subtitle": "One marketplace connecting sellers and buyers with protected payment",
+    "cta": "Browse products",
+    "escrow": "Payment held safely until you receive your order",
+    "trust": [
+      "Protected payment",
+      "Local stores",
+      "Fast delivery"
+    ]
+  },
+  "sections": {
+    "featured": "Featured products",
+    "categories": "Categories",
+    "latest": "New arrivals",
+    "why": "Why Brand"
+  },
+  "products": {
+    "search": "Search for a product",
+    "all": "All",
+    "stock": "In stock",
+    "outOfStock": "Out of stock",
+    "reviews": "Reviews",
+    "currency": "SYP",
+    "empty": "No matching products",
+    "buyNow": "Buy now",
+    "quantity": "Quantity",
+    "loginToBuy": "Sign in to complete your purchase",
+    "leftInStock": "left",
+    "soldBy": "Sold by"
+  },
+  "footer": {
+    "rights": "Brand marketplace",
+    "note": "Local clothing stores in one marketplace",
+    "columns": {
+      "shop": "Shop",
+      "about": "About"
+    },
+    "links": {
+      "products": "All products",
+      "categories": "Categories",
+      "stores": "Stores"
+    },
+    "aboutText": "A Syrian clothing marketplace with protected payments and local stores"
+  },
+  "why": {
+    "escrow": {
+      "title": "Protected payment",
+      "body": "Your payment stays safely held until you receive the order"
+    },
+    "local": {
+      "title": "Local stores",
+      "body": "Syrian sellers offering their products in one place"
+    },
+    "delivery": {
+      "title": "Fast delivery",
+      "body": "Shipping to all governorates with order tracking"
+    }
+  },
+  "stores": {
+    "title": "Featured stores",
+    "products": "products",
+    "visit": "Visit store"
+  },
+  "empty": {
+    "products": "No matching products",
+    "productsHint": "Try a different search or another category",
+    "reviews": "No reviews yet",
+    "reviewsHint": "Be the first to share your opinion on this product"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back to Brand",
+      "submit": "Sign in",
+      "noAccount": "No account yet",
+      "createOne": "Create one"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Join the Syrian clothing market",
+      "submit": "Create account",
+      "haveAccount": "Already have an account",
+      "signIn": "Sign in"
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "displayName": "Display name"
+    },
+    "errors": {
+      "invalid": "Invalid email or password",
+      "conflict": "This email is already registered",
+      "generic": "Something went wrong please try again"
+    },
+    "demo": {
+      "title": "Preview accounts",
+      "buyer": "Buyer",
+      "vendor1": "Azyaa Alsham store",
+      "vendor2": "Lamsat Alsharq store",
+      "hint": "Ready-made accounts for exploring the platform"
+    }
+  },
+  "orders": {
+    "title": "My orders",
+    "empty": "No orders yet",
+    "emptyHint": "Browse the products and place your first order",
+    "order": "Order",
+    "items": "items",
+    "total": "Total",
+    "escrow": "Payment",
+    "signInPrompt": "Sign in to view your orders",
+    "status": {
+      "PENDING": "Under review",
+      "CONFIRMED": "Confirmed",
+      "SHIPPED": "Shipped",
+      "DELIVERED": "Delivered",
+      "DISPUTED": "Disputed",
+      "CANCELLED": "Cancelled",
+      "REFUNDED": "Refunded"
+    },
+    "escrowStatus": {
+      "HELD": "Safely held",
+      "RELEASED": "Released",
+      "REFUNDED": "Refunded"
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "address": "Delivery address",
+    "fullName": "Full name",
+    "city": "City",
+    "street": "Street and details",
+    "phone": "Phone number",
+    "payment": "Payment method",
+    "shamCash": "Sham Cash",
+    "cod": "Cash on delivery",
+    "simulated": "Simulated payment; no real money is involved",
+    "placeOrder": "Place order"
+  },
+  "dashboard": {
+    "title": "Store dashboard",
+    "subtitle": "Manage products and orders",
+    "storeStatus": "Store status",
+    "vendorStatus": {
+      "APPROVED": "Approved",
+      "PENDING": "Under review",
+      "SUSPENDED": "Suspended"
+    },
+    "statsProducts": "Products",
+    "statsLive": "Live",
+    "statsDraft": "Drafts",
+    "statsOrders": "Orders",
+    "statsAwaiting": "Awaiting confirmation",
+    "productsCta": "My products",
+    "ordersCta": "Store orders",
+    "newCta": "New product",
+    "noStore": "This account has no approved store",
+    "noStoreHint": "Store accounts are granted after a vendor application is approved",
+    "products": {
+      "title": "My products",
+      "new": "New product",
+      "empty": "No products yet",
+      "emptyHint": "Add your first product to appear on the storefront",
+      "stock": "Stock",
+      "publish": "Publish",
+      "archive": "Archive",
+      "status": {
+        "ACTIVE": "Live",
+        "DRAFT": "Draft",
+        "ARCHIVED": "Archived"
+      }
+    },
+    "form": {
+      "title": "New product",
+      "category": "Category",
+      "chooseCategory": "Choose a category",
+      "titleAr": "Arabic title",
+      "titleEn": "English title",
+      "descAr": "Arabic description",
+      "descEn": "English description",
+      "price": "Price",
+      "stock": "Quantity",
+      "submit": "Create product",
+      "error": "Could not create the product"
+    },
+    "orders": {
+      "title": "Store orders",
+      "empty": "No orders yet",
+      "emptyHint": "Orders containing your products will appear here",
+      "confirm": "Confirm order",
+      "ship": "Mark shipped",
+      "buyer": "Buyer",
+      "city": "City"
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "subtitle": "Approve stores, resolve disputes, manage categories",
+    "adminsOnly": "This area is for platform administration",
+    "statsPendingVendors": "Pending applications",
+    "statsDisputes": "Open disputes",
+    "statsOrders": "All orders",
+    "vendorsCta": "Stores",
+    "ordersCta": "Orders and disputes",
+    "categoriesCta": "Categories",
+    "vendors": {
+      "title": "Stores",
+      "store": "store",
+      "products": "products",
+      "approve": "Approve",
+      "suspend": "Suspend"
+    },
+    "orders": {
+      "title": "Orders and disputes",
+      "empty": "No orders",
+      "refund": "Refund buyer",
+      "release": "Release to store",
+      "notePlaceholder": "Optional decision note",
+      "escrow": "Escrow"
+    },
+    "categories": {
+      "title": "Categories",
+      "slug": "Latin slug",
+      "nameAr": "Arabic name",
+      "nameEn": "English name",
+      "submit": "Add category",
+      "error": "Could not add the category",
+      "empty": "No categories"
+    }
+  }
+}
