@@ -8,7 +8,7 @@ role-based surfaces for buyers, vendors and platform admins.
 والبائع وواجهة عربية أولاً مع دعم الإنجليزية وشاشات مخصصة للمشتري والمتجر
 والإدارة
 
-> **Sample data is fictional and payments are simulated.** Sham Cash and
+> **Sample data is sample content and payments are simulated.** Sham Cash and
 > cash on delivery are simulated; no real money is involved. Buyer and
 > vendor preview accounts are listed below; admin credentials are never
 > published.
@@ -76,7 +76,7 @@ npm ci
 BRAND_API_URL='http://127.0.0.1:3101/api/v1' npm run dev   # http://127.0.0.1:3000/ar
 ```
 
-## Preview accounts (fictional)
+## Preview accounts (sample)
 
 | Role   | Email                          | Password   |
 | ------ | ------------------------------ | ---------- |
@@ -119,3 +119,7 @@ whole setup, seeding and verification.
 The project started from a documentation-only specification; the original
 stack list is kept in [TECHSTACK.md](./TECHSTACK.md) and the build plan in
 [docs/PLAN-2026-12-01.md](./docs/PLAN-2026-12-01.md).
+
+## Run with Docker
+
+`docker compose up --build` starts PostgreSQL, the NestJS API (:3001) and the Next.js storefront (:3000). Set real secrets via environment before production use. Image builds are tested in CI on every push (see the `docker` workflow).
