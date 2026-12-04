@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: brand
+      POSTGRES_USER: brand
+      POSTGRES_PASSWORD: brand
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://brand:brand@db:5432/brand
+      NODE_ENV: production
+    depends_on:
+      - db
+    ports:
+      - "3001:3000"
+  frontend:
+    build: ./frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+volumes:
+  pgdata:
