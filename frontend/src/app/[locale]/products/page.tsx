@@ -20,12 +20,13 @@ export default async function ProductsPage({
   const [categories, data] = await Promise.all([api.categories(), api.products(query)]);
   const currentPage = data?.page ?? 1;
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
-  const linkFor = (p: number) => {
+  const linkFor = (selectedCategory: string, nextPage?: number) => {
     const params = new URLSearchParams();
     if (q) params.set('q', q);
-    if (category) params.set('category', category);
-    params.set('page', String(p));
-    return `/products?${params.toString()}`;
+    if (selectedCategory) params.set('category', selectedCategory);
+    if (nextPage !== undefined) params.set('page', String(nextPage));
+    const query = params.toString();
+    return query ? `/products?${query}` : '/products';
   };
   return (
     <div className="max-w-6xl mx-auto px-4 py-10 space-y-8">
@@ -46,7 +47,7 @@ export default async function ProductsPage({
       {categories && (
         <div className="flex flex-wrap gap-2">
           <Link
-            href="/products"
+            href={linkFor('')}
             className={`rounded-full px-5 py-2 text-sm font-bold ring-1 transition-all duration-200 ${!category ? 'bg-souk-emerald text-souk-ivory ring-souk-emerald shadow-md' : 'bg-white ring-souk-sand hover:ring-souk-emerald hover:text-souk-emerald'}`}
           >
             {t('products.all')}
@@ -54,7 +55,7 @@ export default async function ProductsPage({
           {categories.map((c) => (
             <Link
               key={c.id}
-              href={`/products?category=${c.slug}`}
+              href={linkFor(c.slug)}
               className={`rounded-full px-5 py-2 text-sm font-bold ring-1 transition-all duration-200 ${category === c.slug ? 'bg-souk-emerald text-souk-ivory ring-souk-emerald shadow-md' : 'bg-white ring-souk-sand hover:ring-souk-emerald hover:text-souk-emerald'}`}
             >
               {locale === 'ar' ? c.nameAr : c.nameEn}
@@ -78,7 +79,7 @@ export default async function ProductsPage({
           {Array.from({length: totalPages}, (_, i) => i + 1).map((p) => (
             <Link
               key={p}
-              href={linkFor(p)}
+              href={linkFor(category, p)}
               className={`w-11 h-11 rounded-full flex items-center justify-center font-extrabold ring-1 transition-all duration-200 ${p === currentPage ? 'bg-souk-emerald text-souk-ivory ring-souk-emerald shadow-md' : 'bg-white ring-souk-sand hover:ring-souk-emerald'}`}
             >
               {new Intl.NumberFormat(locale === 'ar' ? 'ar-SY' : 'en-US').format(p)}
