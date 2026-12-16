@@ -12,13 +12,12 @@
   },
   "hero": {
     "title": "Syrian fashion from local stores",
-    "subtitle": "One marketplace connecting sellers and buyers with protected payment",
+    "subtitle": "One marketplace connecting local stores and buyers",
     "cta": "Browse products",
-    "escrow": "Payment held safely until you receive your order",
+    "escrow": "Checkout here is a demonstration of the ordering flow; no real payment is collected",
     "trust": [
-      "Protected payment",
       "Local stores",
-      "Fast delivery"
+      "Open catalog browsing"
     ]
   },
   "sections": {
@@ -53,20 +52,20 @@
       "categories": "Categories",
       "stores": "Stores"
     },
-    "aboutText": "A Syrian clothing marketplace with protected payments and local stores"
+    "aboutText": "A Syrian clothing marketplace with local stores"
   },
   "why": {
     "escrow": {
-      "title": "Protected payment",
-      "body": "Your payment stays safely held until you receive the order"
+      "title": "How checkout works",
+      "body": "Checkout here demonstrates the hold-and-release flow; real payment is not operating and no charge is made"
     },
     "local": {
       "title": "Local stores",
       "body": "Syrian sellers offering their products in one place"
     },
     "delivery": {
-      "title": "Fast delivery",
-      "body": "Shipping to all governorates with order tracking"
+      "title": "Order tracking",
+      "body": "Tracking here demonstrates the order status flow; real delivery is not operating yet"
     }
   },
   "stores": {
